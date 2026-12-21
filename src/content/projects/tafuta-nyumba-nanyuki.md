@@ -3,10 +3,11 @@ title: Tafuta Nyumba Nanyuki
 order: 2
 tier: featured
 category: Independent product
+disciplines: [development, ai, cybersecurity, strategy]
 status: In development
 summary: A rental platform for a town where house-hunting happens in WhatsApp groups and through brokers, designed around trust and scam prevention.
-role: Founder, product research, security design and mobile development
-stack: [Expo, React Native, TypeScript, PostgreSQL, Supabase, M-PESA Daraja (planned), USSD (planned)]
+role: Founder, product research, security and AI design, mobile development
+stack: [Expo, React Native, TypeScript, PostgreSQL, Supabase, Claude API (planned), M-PESA Daraja (planned), USSD (planned)]
 art: tafuta
 links:
   live: null
@@ -51,6 +52,16 @@ Scam prevention is the core of this product, not a feature added later. I design
 - A phone or M-PESA number in the description that differs from the account's own.
 
 Every rule that fires records its evidence, so a moderator can see *why* a listing was flagged instead of trusting a score. It's the same discipline I apply to analysis work: a verdict is only as good as the evidence behind it.
+
+## AI design
+
+Tafuta Nyumba is also where I work out how AI should and shouldn't be used in a product for Kenyan users. The rule: AI does the work people find hard, and code checks the AI. Like the scam engine, this layer is **designed, not yet built**, except for the search parser.
+
+- **Language first, rules first.** The search parser that is built handles Sheng, Kiswahili and English with rules: instant, free to run, and it works on a weak connection. A language model is the planned fallback only when the rules find nothing, and it returns structured filters that are shown back to the user as removable chips, so nobody has to trust a hidden interpretation.
+- **Listing descriptions.** A landlord answers ten short questions and a fast Claude model drafts the description.
+- **Output checks in code, not in the prompt.** Every draft is rejected if it contains a number the landlord didn't give, so the model can't invent a price or a phone number. A discrimination filter runs next, and the landlord must confirm the text is true before it's published.
+- **Moderator summaries.** For a flagged listing, a larger model summarises the evidence for a human moderator. The model explains; a person decides.
+- **Data the model never sees.** ID numbers and ID photos are never sent to an AI service.
 
 ## What's next
 

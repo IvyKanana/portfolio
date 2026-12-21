@@ -37,16 +37,18 @@ export const profile = {
 export const seo = {
   title: 'Ivy Kanana · Cybersecurity Analyst',
   description:
-    'Ivy Kanana is a Cybersecurity Analyst and Software Developer in Nanyuki, Kenya, working across security analysis, threat investigation, software engineering and digital practice.',
+    'Ivy Kanana is a Cybersecurity Analyst and Software Developer in Nanyuki, Kenya, working across security analysis, artificial intelligence, software engineering, creative technology and digital strategy.',
 };
 
-/** Hero descriptors, in rotation order. */
+/** Hero descriptors, in rotation order. Cybersecurity leads. */
 export const descriptors = [
   'Cybersecurity Analysis',
-  'Threat Investigation',
+  'Artificial Intelligence',
   'Software Engineering',
+  'Machine Learning',
+  'Intelligent Automation',
+  'Creative Technology',
   'Digital Innovation',
-  'Technical Problem Solving',
 ];
 
 /** Items still to be supplied. Used by the dev-only checklist banner. */
@@ -61,5 +63,6 @@ export const missing = [
   'Tafuta Nyumba permission and materials',
   'Cybersecurity lab evidence',
   'Social media management samples',
+  'Generative media samples to publish (AI video, voice, characters)',
   'Domain and hosting details',
 ].filter(Boolean) as string[];

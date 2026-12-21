@@ -1,0 +1,90 @@
+---
+/**
+ * Intelligent technology: a worked example of real parser output, then the
+ * register of AI work, each item labelled with its evidence level.
+ */
+import Evidence from './Evidence.astro';
+import { aiWork, parserDemo } from '../data/ai-work';
+
+interface Props { compact?: boolean; id?: string }
+const { compact = false, id = 'ai-work' } = Astro.props;
+const items = compact ? aiWork.slice(0, 5) : aiWork;
+---
+<section class="section rule-top ai" id={id} aria-labelledby={`${id}-h`}>
+  <div class="wrap">
+    <div class="top">
+      <div class="intro">
+        <p class="label">Artificial intelligence</p>
+        <h2 id={`${id}-h`} class="h1"><span class="mask-line"><span>Building with AI,</span></span><span class="mask-line"><span><em>and testing</em></span></span><span class="mask-line"><span><em>where it fails.</em></span></span></h2>
+        <p class="lead">I apply AI where it earns its place: language technology for Kenyan users, AI workflows with safety checks built in, and generative tools for media. Each item below says plainly whether it's built, designed or still an idea.</p>
+      </div>
+
+      <figure class="demo" data-reveal>
+        <figcaption class="cap"><span>Worked example</span><span>Real output · Tafuta Nyumba search parser</span></figcaption>
+        {parserDemo.examples.map((e) => (
+          <div class="ex">
+            <p class="q" lang="sw">“{e.q}”</p>
+            <dl class="out">
+              {e.out.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+          </div>
+        ))}
+        <p class="gap"><span>Known gap</span>{parserDemo.gap}</p>
+      </figure>
+    </div>
+
+    <ol class="reg" role="list">
+      {items.map((w) => (
+        <li data-reveal>
+          <p class="per">{w.period}</p>
+          <div class="body">
+            <div class="row"><h3 class="h3">{w.title}</h3><Evidence level={w.level} /></div>
+            <p class="sum">{w.summary}</p>
+            <p class="meta">
+              <span class="tools">{w.tools.join(' · ')}</span>
+              {w.evidence.map((e) => e.href ? <a href={e.href}>{e.label}</a> : <span class="na">{e.label}</span>)}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    {compact && <p class="more"><a class="link" href="/expertise#ai">AI and machine learning in full →</a></p>}
+  </div>
+</section>
+
+<style>
+  .top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 88px); align-items: start; margin-bottom: clamp(48px, 6vw, 96px); }
+  .intro .h1 { font-size: clamp(40px, 5vw, 80px); }
+  .intro .h1 em { font-family: var(--text); font-style: italic; font-weight: 400; font-stretch: 100%; letter-spacing: -.02em; }
+  .intro .lead { margin-top: 24px; color: var(--ink-2); max-width: 32em; }
+
+  .demo { margin: 0; background: var(--ink); color: var(--surface); padding: clamp(22px, 2.6vw, 36px); }
+  .cap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font: 600 12.5px var(--display); letter-spacing: .02em; padding-bottom: 14px; border-bottom: 1px solid color-mix(in srgb, var(--surface) 30%, transparent); }
+  .cap span:last-child { color: color-mix(in srgb, var(--surface) 70%, transparent); font-weight: 500; }
+  .ex { padding: 20px 0; border-bottom: 1px solid color-mix(in srgb, var(--surface) 18%, transparent); }
+  .q { margin: 0 0 14px; font: italic 400 clamp(21px, 2vw, 27px)/1.25 var(--text); }
+  .out { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .out div { display: inline-flex; border: 1px solid color-mix(in srgb, var(--surface) 45%, transparent); font: 500 13.5px/1 var(--display); }
+  .out dt { padding: 7px 8px; color: color-mix(in srgb, var(--surface) 70%, transparent); border-right: 1px solid color-mix(in srgb, var(--surface) 30%, transparent); }
+  .out dd { margin: 0; padding: 7px 9px; font-weight: 650; }
+  .gap { margin: 18px 0 0; font-size: 15.5px; line-height: 1.5; color: color-mix(in srgb, var(--surface) 82%, transparent); }
+  .gap span { display: block; font: 600 12.5px var(--display); color: #E7B9C3; margin-bottom: 4px; }
+
+  .reg { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--ink); }
+  .reg li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); gap: 8px clamp(20px, 3vw, 48px); padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .per { margin: .2em 0 0; font: 600 14px var(--display); color: var(--accent); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .sum { margin: 10px 0 0; color: var(--ink-2); max-width: 46em; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; font: 500 14px var(--display); }
+  .tools { color: var(--ink-2); }
+  .meta a { color: var(--ink); }
+  .meta a:hover { color: var(--accent); }
+  .na { color: var(--ink-2); font-style: italic; }
+  .more { margin-top: clamp(40px, 5vw, 72px); text-align: right; }
+
+  @media (max-width: 900px) {
+    .top { grid-template-columns: minmax(0, 1fr); }
+    .reg li { grid-template-columns: minmax(0, 1fr); }
+    .row { align-items: flex-start; }
+  }
+</style>

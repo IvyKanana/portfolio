@@ -3,6 +3,7 @@ title: Nanyuki Events
 order: 3
 tier: featured
 category: Independent product
+disciplines: [development, strategy]
 status: Founder project
 summary: One place to find out what's happening in Nanyuki, exploring event discovery, listings and ticketing for a town whose events are announced on posters and in group chats.
 role: Founder, product design and development

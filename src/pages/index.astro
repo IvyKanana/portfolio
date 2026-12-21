@@ -5,6 +5,7 @@ import Opening from '../components/Opening.astro';
 import Hero from '../components/Hero.astro';
 import Exhibit from '../components/Exhibit.astro';
 import Evidence from '../components/Evidence.astro';
+import IntelligentTech from '../components/IntelligentTech.astro';
 import { disciplines } from '../data/expertise';
 import { credentials } from '../data/credentials';
 
@@ -12,7 +13,7 @@ const all = await getCollection('projects');
 const featured = all.filter((p) => p.data.tier === 'featured').sort((a, b) => a.data.order - b.data.order);
 const approach = [
   { k: 'Investigate', t: 'How systems are attacked', d: 'I analyse files, code and configurations for the evidence an attacker would leave or exploit, and I weigh that evidence before I reach a verdict.' },
-  { k: 'Build', t: 'Software that holds up', d: 'I write the tools I need and the products businesses ask for, with security considered from the first decision rather than reviewed at the end.' },
+  { k: 'Build', t: 'Software that holds up', d: 'I write the tools I need and the products businesses ask for, using AI where it earns its place, with security considered from the first decision rather than reviewed at the end.' },
   { k: 'Connect', t: 'The people behind the system', d: 'Most incidents start with a person, a process or a business pressure. Marketing and communication work taught me to read all three.' },
 ];
 ---
@@ -30,6 +31,7 @@ const approach = [
       <p class="more"><a class="link" href="/work#studies">Design studies and the full index →</a></p>
     </div>
   </section>
+  <IntelligentTech compact id="ai-home" />
 
   <section class="section approach" aria-labelledby="approach-h">
     <div class="wrap">
@@ -53,14 +55,15 @@ const approach = [
     <div class="wrap">
       <div class="sec-head">
         <p class="label">Expertise</p>
-        <h2 id="exp-h" class="h2"><span class="mask-line"><span>Security first. Built out with</span></span><span class="mask-line"><span>software and digital practice.</span></span></h2>
+        <h2 id="exp-h" class="h2"><span class="mask-line"><span>Security first, across five</span></span><span class="mask-line"><span>connected disciplines.</span></span></h2>
       </div>
       <div class="disc">
         {disciplines.map((d, i) => (
-          <article data-reveal data-delay={i * 100} class:list={[i === 0 && 'primary']}>
-            <h3 class="h3">{d.title}</h3>
+          <article data-reveal data-delay={i * 80} class:list={[i === 0 && 'primary']}>
+            <p class="n">0{i + 1}{i === 0 && ' · Primary'}</p>
+            <h3 class="h3"><a href={`/expertise#${d.id}`}>{d.title}</a></h3>
             <ul role="list">
-              {d.skills.slice(0, 5).map((s) => <li><span>{s.name}</span><Evidence level={s.level} /></li>)}
+              {d.skills.filter((s) => s.level).slice(0, i === 0 ? 9 : 4).map((s) => <li><span>{s.name}</span><Evidence level={s.level} /></li>)}
             </ul>
           </article>
         ))}
@@ -98,7 +101,11 @@ const approach = [
   .three .k { font: 600 14px var(--display); color: var(--accent); margin-bottom: 26px; }
   .three h3 { margin-bottom: 14px; }
   .three p:last-child { color: var(--ink-2); font-size: 18px; }
-  .disc { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: clamp(24px, 3vw, 48px); }
+  .disc { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: clamp(28px, 3vw, 48px) clamp(24px, 3vw, 48px); }
+  .disc .primary { grid-row: span 2; }
+  .disc .n { font: 600 13px var(--display); color: var(--accent); margin: 0 0 10px; }
+  .disc h3 a { color: inherit; text-decoration: none; }
+  .disc h3 a:hover { color: var(--accent); }
   .disc article { border-top: 1px solid var(--rule); padding-top: 18px; }
   .disc .primary { border-top: 3px solid var(--ink); }
   .disc h3 { margin-bottom: 18px; }
@@ -111,6 +118,7 @@ const approach = [
   .creds .p, .creds .kind { font: 500 15px var(--display); color: var(--ink-2); }
   @media (max-width: 900px) {
     .three, .disc { grid-template-columns: minmax(0, 1fr); }
+    .disc .primary { grid-row: auto; }
     .creds li { grid-template-columns: 56px minmax(0, 1fr); }
     .creds .p, .creds .kind { grid-column: 2; }
   }

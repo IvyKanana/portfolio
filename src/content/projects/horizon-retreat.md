@@ -3,6 +3,7 @@ title: Horizon Retreat
 order: 12
 tier: study
 category: Design study · Hospitality
+disciplines: [development, creative]
 status: Front-end concept
 summary: An editorial website for a fictional safari lodge in Laikipia, with rooms, experiences, a gallery and a validated enquiry flow.
 role: Art direction and front-end development

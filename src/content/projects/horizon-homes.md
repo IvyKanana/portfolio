@@ -3,6 +3,7 @@ title: Horizon Homes
 order: 10
 tier: study
 category: Design study · Real estate
+disciplines: [development, creative]
 status: Front-end concept
 summary: A property-search interface with filters, saved listings, a map view and a mortgage calculator.
 role: Design and front-end development

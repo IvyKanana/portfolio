@@ -21,6 +21,10 @@ Most values live in **`src/data/profile.ts`**. Project facts live in **`src/cont
 | 13 | Static File Intelligence repository URL | `static-file-intelligence.md` → `links.repo` | **Done.** https://github.com/IvyKanana/static-file-intelligence |
 | 14 | Waste-app repositories | See `private/privacy-remediation-report.md` (not published) | **Done 21 Dec 2026:** both made private, history rewritten and verified. Still to do: send the GitHub Support request in `private/github-support-request.md`, and agree with PolyPac before unlocking the field tool's Netlify deploy. |
 | 15 | Contact form email notifications | Netlify → Project configuration → Notifications → Emails and webhooks → Form submission notifications | Needed. The form works and submissions are stored in Netlify (one test submission from launch QA is there). Add your email so messages reach your inbox. |
+| 16 | Generative media samples | `src/assets/work/` or a new case study | Needed. The AI video, voice and character work is listed as **Practised** with "Samples not yet published". Choose which pieces may be shown. Don't use images based on a real person's likeness without their consent. |
+| 17 | Unannounced creative-technology projects | Not on the site | Your decision: say which, if any, may be featured, and whether collaborators should be credited. |
+| 18 | Kenyan voice technology | `src/data/ai-work.ts` | Listed as **Exploring** (a product idea; no implementation). Update when there's a prototype, notebook or repository. |
+| 19 | Swahili ASR exploration | `src/data/expertise.ts` | Stated from your account. A notebook, write-up or repository would let it link to evidence. |
 
 ## Claims deliberately *not* made
 

@@ -3,6 +3,7 @@ title: EventPulse
 order: 11
 tier: study
 category: Design study · Marketplace
+disciplines: [development, creative]
 status: Front-end concept
 summary: An events marketplace with category browsing, filters and sorting, event details, a host-an-event flow and a ticket drawer.
 role: Design and front-end development

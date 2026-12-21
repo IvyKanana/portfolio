@@ -9,6 +9,8 @@ const projects = defineCollection({
     /** featured = exhibition; study = design-study index */
     tier: z.enum(['featured', 'study']),
     category: z.string(),
+    /** Professional pillars this project evidences (ids from data/expertise.ts). */
+    disciplines: z.array(z.enum(['cybersecurity', 'ai', 'development', 'creative', 'strategy'])).default([]),
     status: z.string(),
     summary: z.string(),
     role: z.string(),

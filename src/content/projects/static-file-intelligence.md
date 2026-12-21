@@ -3,6 +3,7 @@ title: Static File Intelligence
 order: 4
 tier: featured
 category: Security research
+disciplines: [cybersecurity, development]
 status: Working tool, tested
 summary: A Python static malware-analysis tool that inspects a suspicious file without running it, combining hashes, file identification, strings, PE headers and YARA rules into JSON and readable reports.
 role: Design, implementation, rule writing and testing

@@ -4,6 +4,7 @@ import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
 import ProjectArt from '../../components/ProjectArt.astro';
+import { disciplines } from '../../data/expertise';
 
 export async function getStaticPaths() {
   const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -29,6 +30,7 @@ const toc = headings.filter((h) => h.depth === 2);
           <div><dt>Status</dt><dd class="status">{d.status}</dd></div>
           <div><dt>Role</dt><dd>{d.role}</dd></div>
           <div><dt>Built with</dt><dd>{d.stack.join(' · ')}</dd></div>
+          {d.disciplines.length > 0 && <div><dt>Disciplines</dt><dd>{d.disciplines.map((x) => disciplines.find((y) => y.id === x)?.short).join(' · ')}</dd></div>}
           {(d.links.live || d.links.repo) && (
             <div><dt>Links</dt><dd class="links">
               {d.links.live && <a class="link ext" href={d.links.live} target="_blank" rel="noopener">Live site</a>}

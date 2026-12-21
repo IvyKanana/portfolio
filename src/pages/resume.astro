@@ -7,7 +7,8 @@ import { disciplines } from '../data/expertise';
 
 const projects = (await getCollection('projects')).filter((p) => p.data.tier === 'featured').sort((a, b) => a.data.order - b.data.order);
 const DEV = import.meta.env.DEV;
-const skillLine = (id: string) => disciplines.find((d) => d.id === id)!.skills.filter((s) => s.level).map((s) => s.name).join(' · ');
+const doing = (d: (typeof disciplines)[number]) => d.skills.filter((s) => s.level === 'shipped' || s.level === 'practised' || s.level === 'designed').map((s) => s.name).join(' · ');
+const learning = (d: (typeof disciplines)[number]) => d.skills.filter((s) => s.level === 'studying' || s.level === 'exploring').map((s) => s.name).join(' · ');
 ---
 <Base title="Resume" description="Resume of Ivy Kanana, Cybersecurity Analyst, Software Developer and Digital Creator in Nanyuki, Kenya.">
   <div class="wrap page">
@@ -34,7 +35,7 @@ const skillLine = (id: string) => disciplines.find((d) => d.id === id)!.skills.f
       <section class="blk">
         <h2>Profile</h2>
         <div class="body">
-        <p>Cybersecurity Analyst with software development and digital practice skills. Works across static malware analysis, security research and secure product design, and builds and delivers web and mobile tools for real business operations. Explains technical risk clearly to non-technical decision-makers.</p>
+        <p>Cybersecurity Analyst and Software Developer working across security, applied AI, software engineering, creative technology and digital operations. Static malware analysis, security research and secure product design; web and mobile tools for real business operations; AI features designed around safety checks, including Kiswahili and Sheng language technology. Explains technical risk clearly to non-technical decision-makers.</p>
         </div>
       </section>
 
@@ -73,9 +74,7 @@ const skillLine = (id: string) => disciplines.find((d) => d.id === id)!.skills.f
         <h2>Capabilities</h2>
         <div class="body">
         <dl class="caps">
-          <dt>Cybersecurity</dt><dd>{skillLine('cybersecurity')}</dd>
-          <dt>Development</dt><dd>{skillLine('development')}</dd>
-          <dt>Digital practice</dt><dd>{skillLine('digital-practice')}</dd>
+          {disciplines.map((d) => <><dt>{d.short}</dt><dd>{doing(d)}{learning(d) && <span class="lrn"><em>Learning:</em> {learning(d)}</span>}</dd></>)}
         </dl>
         </div>
       </section>
@@ -142,6 +141,8 @@ const skillLine = (id: string) => disciplines.find((d) => d.id === id)!.skills.f
   .caps { margin: 0; display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px 20px; }
   .caps dt { font: 650 15px var(--display); }
   .caps dd { margin: 0; font-size: 16px; }
+  .caps .lrn { display: block; margin-top: 4px; color: var(--ink-2); font-size: 15px; }
+  .caps .lrn em { font-style: italic; }
   .creds { list-style: none; margin: 0; padding: 0; }
   .prov { font: 500 14px var(--display); color: var(--ink-2); }
   .cid { display: flex; gap: 16px; flex-wrap: wrap; font: 500 13px var(--display); color: var(--ink-2); }
@@ -150,12 +151,13 @@ const skillLine = (id: string) => disciplines.find((d) => d.id === id)!.skills.f
   @media print {
     .page { padding: 0; max-width: none; }
     .cv { border: 0; padding: 0; background: #fff; max-width: none; }
-    .blk { display: block; position: relative; padding: 14px 0 14px 212px; }
-    .blk > h2 { position: absolute; left: 0; top: 14px; width: 180px; }
+    .blk { display: block; position: relative; padding: 10px 0 10px 212px; }
+    .blk > h2 { position: absolute; left: 0; top: 10px; width: 180px; }
+    .caps { gap: 6px 20px; }
     .blk > .body { display: block; }
     .blk > .body > * + * { margin-top: 8px; }
     .entry, .creds li { break-inside: avoid; }
-    .entry + .entry, .creds li + li { margin-top: 14px; }
+    .entry + .entry, .creds li + li { margin-top: 11px; }
     .ph { display: none; }
   }
 </style>

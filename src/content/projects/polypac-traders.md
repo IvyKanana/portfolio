@@ -3,6 +3,7 @@ title: PolyPac Traders
 order: 1
 tier: featured
 category: Client work
+disciplines: [development, strategy, cybersecurity]
 status: Website and field tool delivered
 summary: A website for a Nanyuki waste and packaging business, and the mobile tool its team uses on site to issue waste-collection receipts.
 role: Analysis, design, development and deployment
