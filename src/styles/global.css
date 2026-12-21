@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Ivy Kanana · Design system
+   Palette C, Contemporary Contrast (approved final): three colours, plus tints of the ink.
+   ========================================================================== */
+
+:root {
+  --surface: #E9EAEC;
+  --ink: #191C21;
+  --accent: #8D2438;
+
+  --ink-2: color-mix(in srgb, var(--ink) 68%, var(--surface)); /* secondary text, 5.0:1 */
+  --rule: color-mix(in srgb, var(--ink) 16%, var(--surface));
+  --rule-strong: var(--ink);
+  --tint: color-mix(in srgb, var(--ink) 5%, var(--surface));
+
+  --display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --text: 'Newsreader', Georgia, 'Times New Roman', serif;
+
+  --gutter: clamp(16px, 4.5vw, 64px);
+  --max: 1360px;
+  --nav-h: 64px;
+
+  --ease: cubic-bezier(.7, 0, .2, 1);
+  --ease-out: cubic-bezier(.2, .7, .1, 1);
+
+  color-scheme: light;
+}
+
+@font-face { font-family: 'Archivo'; src: url('/fonts/archivo-var.woff2') format('woff2-variations'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: 'Newsreader'; src: url('/fonts/newsreader-var.woff2') format('woff2-variations'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Newsreader'; src: url('/fonts/newsreader-italic-var.woff2') format('woff2-variations'); font-weight: 200 800; font-style: italic; font-display: swap; }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 16px); }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 18px/1.6 var(--text);
+  font-optical-sizing: auto;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent); color: #fff; }
+button { font: inherit; color: inherit; }
+
+h1, h2, h3, h4, h5 { font-family: var(--display); font-weight: 700; margin: 0; line-height: 1.05; letter-spacing: -.02em; }
+p { margin: 0 0 1em; }
+
+/* ---------- Type scale ---------- */
+.display {
+  font-family: var(--display);
+  font-weight: 780;
+  font-stretch: 84%;
+  font-size: clamp(44px, 8.2vw, 132px);
+  line-height: .94;
+  letter-spacing: -.035em;
+}
+.h1 { font-size: clamp(40px, 6.4vw, 96px); font-weight: 760; font-stretch: 86%; line-height: .96; letter-spacing: -.03em; }
+.h2 { font-size: clamp(32px, 4.4vw, 64px); font-weight: 740; font-stretch: 88%; line-height: 1; letter-spacing: -.025em; }
+.h3 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 680; font-stretch: 92%; line-height: 1.1; }
+.lede { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.42; max-width: 36em; }
+.label { font: 500 14px/1.3 var(--display); letter-spacing: 0; color: var(--ink-2); }
+.small { font-size: 15px; }
+.muted { color: var(--ink-2); }
+.sans { font-family: var(--display); }
+
+/* ---------- Layout ---------- */
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: clamp(64px, 10vw, 160px); }
+.rule-top { border-top: 1px solid var(--rule-strong); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 2vw, 32px); }
+.sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 2vw, 32px); align-items: end; margin-bottom: clamp(40px, 6vw, 88px); }
+.sec-head .label { grid-column: 1 / span 3; align-self: start; padding-top: .6em; }
+.sec-head h2 { grid-column: 4 / -1; }
+@media (max-width: 760px) {
+  .sec-head .label, .sec-head h2 { grid-column: 1 / -1; }
+  .sec-head .label { margin-bottom: 16px; }
+}
+
+/* ---------- Links and buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: .7em;
+  min-height: 48px; padding: 0 22px;
+  background: var(--ink); color: var(--surface);
+  border: 1px solid var(--ink);
+  font: 600 16px/1 var(--display);
+  text-decoration: none;
+  transition: background .25s var(--ease-out), border-color .25s var(--ease-out), color .25s;
+}
+.btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn .arr { transition: transform .3s var(--ease-out); }
+.btn:hover .arr { transform: translateX(4px); }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.link {
+  font: 600 16px/1.2 var(--display);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 3px;
+  transition: background-size .35s var(--ease-out), color .2s;
+}
+.link:hover { color: var(--accent); background-size: 0 1px; background-position: 100% 100%; }
+.ext::after { content: '↗'; display: inline-block; margin-left: .25em; font-weight: 400; transition: transform .25s var(--ease-out); }
+.ext:hover::after { transform: translate(2px, -2px); }
+
+/* ---------- Evidence tags ---------- */
+.ev { display: inline-flex; align-items: center; gap: 6px; font: 600 12.5px/1 var(--display); padding: 5px 8px 5px 7px; border: 1px solid var(--rule); white-space: nowrap; color: var(--ink-2); }
+.ev::before { content: ''; width: 6px; height: 6px; border: 1px solid currentColor; }
+.ev[data-l=shipped] { color: var(--accent); border-color: var(--accent); }
+.ev[data-l=shipped]::before { background: currentColor; }
+.ev[data-l=practised] { color: var(--ink); border-color: var(--ink); }
+.ev[data-l=practised]::before { background: linear-gradient(135deg, currentColor 50%, transparent 50%); }
+.ev[data-l=studying]::before { border-radius: 50%; }
+.ev[data-l=exploring]::before { border-style: dashed; border-radius: 50%; }
+
+/* ---------- Placeholders (development only) ---------- */
+.ph { display: inline-block; font: 600 13px/1.3 var(--display); color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); border: 1px dashed var(--accent); padding: 2px 7px; }
+
+/* ---------- Prose (case studies) ---------- */
+.prose { font-size: 19px; line-height: 1.65; max-width: 36em; }
+.prose h2 { font-size: clamp(26px, 2.6vw, 36px); font-weight: 720; font-stretch: 90%; margin: 2.2em 0 .7em; padding-top: .9em; border-top: 1px solid var(--rule-strong); }
+.prose h2:first-child { margin-top: 0; }
+.prose ul { padding-left: 1.1em; margin: 0 0 1.2em; }
+.prose li { margin-bottom: .55em; }
+.prose li::marker { color: var(--accent); }
+.prose strong { font-family: var(--display); font-weight: 650; font-size: .92em; }
+.prose code { font: .85em ui-monospace, Consolas, monospace; background: var(--tint); padding: .1em .35em; }
+
+/* ---------- Reveal on scroll ---------- */
+/* Content is visible by default. JS adds .js to <html>; only then are items hidden for reveal. */
+.js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); }
+.js [data-reveal].in { opacity: 1; transform: none; }
+/* Failsafe: if scripts never run (no .reveal-ready), reveal everything after 4s. */
+.js:not(.reveal-ready) [data-reveal]:not(.in), .js:not(.reveal-ready) .mask-line:not(.in) > span { animation: reveal-failsafe .01s 4s forwards; }
+@keyframes reveal-failsafe { to { opacity: 1; transform: none; } }
+.js .mask-line { display: block; overflow: hidden; }
+.js .mask-line > span { display: block; transform: translateY(105%); transition: transform 1s var(--ease-out); }
+.js .in .mask-line > span, .js .mask-line.in > span { transform: none; }
+
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: var(--surface); padding: 12px 16px; font: 600 15px var(--display); }
+.skip-link:focus { top: 12px; color: var(--surface); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .js [data-reveal], .js .mask-line > span { opacity: 1; transform: none; }
+}
+
+@media print {
+  .no-print, .site-nav, .site-foot, .opening { display: none !important; }
+  body { background: #fff; font-size: 11pt; }
+  a { text-decoration: none; }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.netlify/
+.env
+.env.*
+!.env.example
+# Internal working documents: never published
+private/
+.DS_Store
+Thumbs.db
+dist-preview/

@@ -1,0 +1,17 @@
+{
+  "name": "ivy-kanana-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/postbuild-csp.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "preview": "astro preview",
+    "qa": "npm run build && npm run check:links"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^5.18.2"
+  }
+}

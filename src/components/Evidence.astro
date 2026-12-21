@@ -1,0 +1,10 @@
+---
+import { levelInfo, type Level } from '../data/expertise';
+interface Props { level: Level | null }
+const { level } = Astro.props;
+---
+{level ? (
+  <span class="ev" data-l={level} title={levelInfo[level].meaning}>{levelInfo[level].label}</span>
+) : import.meta.env.DEV ? (
+  <span class="ph">Evidence to supply</span>
+) : null}

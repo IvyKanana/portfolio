@@ -1,0 +1,114 @@
+---
+/**
+ * Opening sequence: a typographic metaphor of verification.
+ * A run of hash characters resolves into the name while a 1px line fills.
+ * It verifies nothing and collects nothing.
+ *
+ * - Shown once per browser session, homepage only.
+ * - Skipped entirely for prefers-reduced-motion and when JS is unavailable.
+ * - The homepage is fully rendered underneath; this never delays content.
+ * - A CSS failsafe lifts the panel after 4s even if the script fails.
+ */
+import { profile } from '../data/profile';
+---
+<script is:inline>
+  (function () {
+    try {
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && !sessionStorage.getItem('ik-opening')) document.documentElement.classList.add('intro');
+    } catch (e) {}
+  })();
+</script>
+<div class="opening" data-opening>
+  <button class="skip" type="button" data-skip>Skip intro</button>
+  <div class="inner" aria-hidden="true">
+    <p class="kicker">Portfolio</p>
+    <p class="name" data-name data-final={profile.name}>{profile.name}</p>
+    <div class="line"><i data-line></i></div>
+    <div class="cap"><span>Cybersecurity Analyst</span><span>Nanyuki, Kenya</span></div>
+  </div>
+</div>
+
+<style>
+  .opening { display: none; }
+  :global(html.intro) .opening {
+    position: fixed; inset: 0; z-index: 90;
+    display: flex; align-items: center;
+    background: var(--ink); color: var(--surface);
+    clip-path: inset(0 0 0 0);
+    transition: clip-path .75s var(--ease);
+    animation: failsafe .01s 4s forwards;
+  }
+  :global(html.intro) .opening.lift { clip-path: inset(0 0 100% 0); }
+  @keyframes failsafe { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+  .inner { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .kicker { font: 500 14px var(--display); opacity: .6; margin: 0 0 14px; }
+  .name {
+    font: 780 clamp(48px, 11vw, 168px)/.92 var(--display); font-stretch: 84%; letter-spacing: -.035em;
+    margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .line { height: 1px; background: color-mix(in srgb, var(--surface) 22%, transparent); margin: clamp(20px, 3vw, 36px) 0 14px; }
+  .line i { display: block; height: 1px; width: 0; background: var(--accent); box-shadow: 0 0 0 .5px var(--accent); }
+  .cap { display: flex; justify-content: space-between; gap: 16px; font: 500 14px var(--display); opacity: .7; }
+  .skip {
+    position: absolute; top: 16px; right: var(--gutter); min-height: 44px; padding: 0 16px;
+    background: none; border: 1px solid color-mix(in srgb, var(--surface) 40%, transparent); color: var(--surface);
+    font: 600 14px var(--display); cursor: pointer;
+  }
+  .skip:hover { background: var(--surface); color: var(--ink); }
+  .skip:focus-visible { outline-color: var(--surface); }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const panel = document.querySelector<HTMLElement>('[data-opening]');
+  const nameEl = document.querySelector<HTMLElement>('[data-name]');
+  const line = document.querySelector<HTMLElement>('[data-line]');
+  const skip = document.querySelector<HTMLButtonElement>('[data-skip]');
+
+  const done = () => document.dispatchEvent(new CustomEvent('opening:done'));
+
+  if (!root.classList.contains('intro') || !panel || !nameEl || !line) {
+    done();
+  } else {
+    try { sessionStorage.setItem('ik-opening', '1'); } catch {}
+    const finalName = nameEl.dataset.final || nameEl.textContent || '';
+    const HEX = '0123456789abcdef';
+    const timers: number[] = [];
+    let finished = false;
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      timers.forEach(clearTimeout);
+      nameEl.textContent = finalName;
+      panel.classList.add('lift');
+      window.setTimeout(() => { root.classList.remove('intro'); panel.remove(); }, 760);
+      done();
+    };
+
+    skip?.addEventListener('click', finish);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') finish(); }, { once: true });
+
+    // Progress line: Web Animations API, 1.1s linear.
+    line.animate([{ width: '0%' }, { width: '100%' }], { duration: 1100, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+
+    // Resolve characters left to right.
+    const n = finalName.length;
+    const frames = 26;
+    let f = 0;
+    const tick = () => {
+      f++;
+      const solved = Math.floor((f / frames) * (n + 2));
+      let s = '';
+      for (let i = 0; i < n; i++) {
+        const c = finalName[i];
+        s += i < solved || c === ' ' ? c : HEX[(Math.random() * 16) | 0];
+      }
+      nameEl.textContent = s;
+      if (f < frames) timers.push(window.setTimeout(tick, 42));
+      else { nameEl.textContent = finalName; timers.push(window.setTimeout(finish, 420)); }
+    };
+    tick();
+  }
+</script>

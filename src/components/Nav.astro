@@ -1,0 +1,94 @@
+---
+import { profile } from '../data/profile';
+
+const items = [
+  { href: '/work', label: 'Work' },
+  { href: '/about', label: 'About' },
+  { href: '/expertise', label: 'Expertise' },
+  { href: '/resume', label: 'Resume' },
+  { href: '/contact', label: 'Contact' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+const socials = [
+  { href: profile.github, label: 'GitHub' },
+  profile.linkedin ? { href: profile.linkedin, label: 'LinkedIn' } : null,
+].filter(Boolean) as { href: string; label: string }[];
+---
+<header class="site-nav" data-nav>
+  <div class="bar wrap">
+    <a class="name" href="/" aria-label={`${profile.name}, home`}>
+      <span class="n1">Ivy Kanana</span>
+      <span class="n2">{profile.role}</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        {items.map((i) => (
+          <li><a href={i.href} aria-current={isActive(i.href) ? 'page' : undefined}>{i.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <ul class="soc" aria-label="Profiles">
+      {socials.map((s) => <li><a class="ext" href={s.href} rel="me noopener" target="_blank">{s.label}</a></li>)}
+    </ul>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
+      <span class="sr-only">Menu</span><span class="mb-l" aria-hidden="true">Menu</span><i aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="mobile" id="mobile-menu" data-menu hidden>
+    <nav aria-label="Mobile">
+      <ul>
+        <li><a href="/">Home</a></li>
+        {items.map((i) => <li><a href={i.href} aria-current={isActive(i.href) ? 'page' : undefined}>{i.label}</a></li>)}
+      </ul>
+    </nav>
+    <ul class="m-soc">
+      {socials.map((s) => <li><a class="ext" href={s.href} rel="me noopener" target="_blank">{s.label}</a></li>)}
+    </ul>
+  </div>
+</header>
+
+<style>
+  .site-nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    border-bottom: 1px solid transparent;
+    transition: transform .45s var(--ease), border-color .3s;
+  }
+  :global(body) { padding-top: var(--nav-h); }
+  .site-nav.scrolled { border-bottom-color: var(--rule); }
+  .site-nav.hide { transform: translateY(-100%); }
+  .bar { height: var(--nav-h); display: flex; align-items: center; gap: 24px; }
+  .name { text-decoration: none; display: flex; flex-direction: column; line-height: 1.1; margin-right: auto; }
+  .n1 { font: 720 18px/1.1 var(--display); letter-spacing: -.015em; }
+  .n2 { font: 500 13px/1.2 var(--display); color: var(--ink-2); }
+  .name:hover .n1 { color: var(--accent); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  nav ul { display: flex; gap: clamp(16px, 2.4vw, 36px); }
+  nav a, .soc a { font: 500 15px/1 var(--display); text-decoration: none; position: relative; padding: 8px 0; display: inline-block; }
+  nav a::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px;
+    background: var(--accent); transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease-out);
+  }
+  nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+  nav a[aria-current='page']::after { transform: scaleX(1); }
+  nav a[aria-current='page'] { color: var(--ink); }
+  .soc { display: flex; gap: 18px; padding-left: 24px; border-left: 1px solid var(--rule); }
+  .soc a { color: var(--ink-2); }
+  .soc a:hover { color: var(--accent); }
+  .menu-btn { display: none; align-items: center; gap: 10px; background: none; border: 0; min-height: 44px; padding: 0 2px; cursor: pointer; font: 600 15px var(--display); }
+  .menu-btn i { width: 22px; height: 9px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); transition: transform .3s var(--ease); }
+  .menu-btn[aria-expanded='true'] i { transform: scaleY(0); }
+  .mobile { position: fixed; inset: var(--nav-h) 0 0 0; background: var(--surface); padding: 24px var(--gutter) 40px; display: flex; flex-direction: column; justify-content: space-between; border-top: 1px solid var(--rule); }
+  .mobile[hidden] { display: none; }
+  .mobile nav ul { flex-direction: column; gap: 0; }
+  .mobile nav a { font: 760 clamp(36px, 10vw, 56px)/1.05 var(--display); font-stretch: 86%; letter-spacing: -.03em; padding: 6px 0; }
+  .mobile nav a::after { bottom: 4px; height: 2px; }
+  .m-soc { display: flex; gap: 24px; font: 600 16px var(--display); }
+  .m-soc a { text-decoration: none; }
+  @media (max-width: 900px) {
+    .bar > nav, .soc { display: none; }
+    .menu-btn { display: inline-flex; }
+  }
+  @media print { .site-nav { display: none; } :global(body) { padding-top: 0; } }
+</style>

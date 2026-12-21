@@ -1,0 +1,148 @@
+---
+/**
+ * Cover compositions for projects without shareable screenshots.
+ * Each is drawn from the project's real structure (fields, rules, report
+ * sections). Figures shown are illustrative, and labelled as such on the page.
+ */
+interface Props { art: string; title: string }
+const { art, title } = Astro.props;
+---
+<div class="art" data-art={art} role="img" aria-label={`Illustration for ${title}`}>
+  {art === 'polypac' && (
+    <svg viewBox="0 0 800 560" aria-hidden="true">
+      <rect width="800" height="560" class="bg" />
+      <g transform="translate(150 54) rotate(-3)">
+        <rect x="8" y="10" width="420" height="470" class="shadow" />
+        <rect width="420" height="470" class="paper" />
+        <text x="32" y="50" class="t-h">Waste collection receipt</text>
+        <line x1="32" y1="70" x2="388" y2="70" class="ink-line" />
+        {[['Client','Site client'],['Waste type','Extraction'],['Trips collected','3'],['Kg per trip','2,500'],['Vehicle','—'],['Driver','—']].map(([k, v], i) => (
+          <g transform={`translate(32 ${108 + i * 38})`}>
+            <text class="t-k">{k}</text><text x="356" class="t-v" text-anchor="end">{v}</text>
+            <line x1="0" y1="14" x2="356" y2="14" class="rule" />
+          </g>
+        ))}
+        <text x="32" y="372" class="t-k">Quantity</text>
+        <text x="388" y="380" class="t-big" text-anchor="end">7,500 kg</text>
+        <rect x="32" y="404" width="14" height="14" class="box" /><path d="M35 411 l3 4 l6 -8" class="tick" />
+        <text x="56" y="416" class="t-k">Client accepts terms</text>
+        <text x="32" y="452" class="t-s">trips × 2,500 kg · calculated, not typed</text>
+      </g>
+      <g transform="translate(560 330)">
+        <rect width="190" height="150" class="dark" />
+        <text x="20" y="40" class="t-inv">PDF generated</text>
+        <text x="20" y="72" class="t-inv-s">→ client inbox</text>
+        <text x="20" y="98" class="t-inv-s">→ PolyPac records</text>
+        <rect x="20" y="118" width="60" height="3" class="acc" />
+      </g>
+    </svg>
+  )}
+
+  {art === 'tafuta' && (
+    <svg viewBox="0 0 800 560" aria-hidden="true">
+      <rect width="800" height="560" class="bg" />
+      <g transform="translate(70 70)">
+        <rect width="300" height="420" class="paper" />
+        <rect x="18" y="18" width="264" height="170" class="hatch" />
+        <text x="18" y="224" class="t-h">2-bedroom · Likii</text>
+        <text x="18" y="254" class="t-k">KSh 6,000 / month</text>
+        <line x1="18" y1="276" x2="282" y2="276" class="rule" />
+        <text x="18" y="306" class="t-s">"Tuma deposit kwanza to book viewing"</text>
+        <rect x="18" y="338" width="264" height="56" class="acc-soft" />
+        <text x="34" y="372" class="t-acc">Held for review</text>
+      </g>
+      <g transform="translate(420 70)">
+        <text class="t-k">Listing risk score</text>
+        <text y="88" class="t-huge">75</text>
+        <text x="132" y="88" class="t-k">/ threshold 60</text>
+        <rect y="112" width="310" height="6" class="track" /><rect y="112" width="232" height="6" class="acc" />
+        <line x1="186" y1="104" x2="186" y2="126" class="ink-line" />
+        {[['R1','Price 40% below estate median','35'],['R5','Asks for money before viewing','40'],['R6','Pin 1.4 km from estate','20']].map(([r, d, p], i) => (
+          <g transform={`translate(0 ${170 + i * 62})`}>
+            <line x1="0" y1="-24" x2="310" y2="-24" class="rule" />
+            <text class="t-v">{r}</text><text x="44" class="t-k">{d}</text><text x="310" class="t-v" text-anchor="end">+{p}</text>
+          </g>
+        ))}
+        <text y="360" class="t-s">Every rule records its evidence for the moderator.</text>
+      </g>
+    </svg>
+  )}
+
+  {art === 'events' && (
+    <svg viewBox="0 0 800 560" aria-hidden="true">
+      <rect width="800" height="560" class="bg" />
+      <text x="64" y="120" class="t-mega">What's on</text>
+      <text x="66" y="160" class="t-k">Nanyuki · this week</text>
+      {[['Fri','12','Live music','Evening'],['Sat','13','Farmers market','Morning'],['Sat','13','Charity run','Town centre'],['Sun','14','Community day','Afternoon']].map(([d, n, t, w], i) => (
+        <g transform={`translate(${64 + (i % 2) * 340} ${210 + Math.floor(i / 2) * 150})`}>
+          <rect width="320" height="130" class={i === 1 ? 'dark' : 'paper'} />
+          <text x="20" y="44" class={i === 1 ? 't-inv-s' : 't-k'}>{d}</text>
+          <text x="20" y="98" class={i === 1 ? 't-inv-big' : 't-big'}>{n}</text>
+          <text x="110" y="78" class={i === 1 ? 't-inv' : 't-h'}>{t}</text>
+          <text x="110" y="104" class={i === 1 ? 't-inv-s' : 't-k'}>{w}</text>
+          {i === 1 && <rect x="110" y="114" width="48" height="3" class="acc" />}
+        </g>
+      ))}
+    </svg>
+  )}
+
+  {art === 'sfi' && (
+    <svg viewBox="0 0 800 560" aria-hidden="true">
+      <rect width="800" height="560" class="dark" />
+      <text x="56" y="76" class="t-inv-s">sfi invoice.pdf · example report from the test suite</text>
+      <text x="56" y="132" class="t-inv-big2">invoice.pdf</text>
+      <text x="56" y="168" class="t-mono">sha256 d564b762…c2b291f41b · PE32 posing as .pdf</text>
+      <line x1="56" y1="196" x2="744" y2="196" class="inv-rule" />
+      <text x="56" y="232" class="t-inv-s">Entropy by section</text>
+      {[['.text','4.25','r-x',53],['.idata','2.89','rw-',36],['UPX1','7.95','rwx',99]].map(([s, e, p, w], i) => (
+        <g transform={`translate(56 ${262 + i * 40})`}>
+          <text class="t-mono">{s}</text>
+          <rect x="90" y="-10" width="300" height="8" class="inv-track" />
+          <rect x="90" y="-10" width={Number(w) * 3} height="8" class={i === 2 ? 'acc' : 'inv-bar'} />
+          <text x="410" class="t-mono">{e}</text><text x="460" class={i === 2 ? 't-mono-acc' : 't-mono'}>{p}</text>
+        </g>
+      ))}
+      <line x1="56" y1="400" x2="744" y2="400" class="inv-rule" />
+      <text x="56" y="440" class="t-inv-s">Verdict</text>
+      <text x="56" y="490" class="t-inv-big2">Highly suspicious</text>
+      <text x="520" y="440" class="t-mono">+25 executable named .pdf</text>
+      <text x="520" y="468" class="t-mono">+25 process-injection imports</text>
+      <text x="520" y="496" class="t-mono">+20 section UPX1 is rwx</text>
+    </svg>
+  )}
+</div>
+
+<style>
+  .art { width: 100%; aspect-ratio: 800 / 560; background: var(--tint); overflow: hidden; }
+  .art svg { width: 100%; height: 100%; display: block; }
+  .bg { fill: color-mix(in srgb, var(--ink) 7%, var(--surface)); }
+  .paper { fill: var(--surface); stroke: color-mix(in srgb, var(--ink) 20%, transparent); }
+  .shadow { fill: var(--ink); opacity: .08; }
+  .dark { fill: var(--ink); }
+  .acc { fill: var(--accent); }
+  .acc-soft { fill: color-mix(in srgb, var(--accent) 12%, var(--surface)); stroke: var(--accent); }
+  .track { fill: color-mix(in srgb, var(--ink) 14%, transparent); }
+  .hatch { fill: color-mix(in srgb, var(--ink) 10%, var(--surface)); }
+  .rule { stroke: color-mix(in srgb, var(--ink) 16%, transparent); }
+  .ink-line { stroke: var(--ink); }
+  .inv-rule { stroke: color-mix(in srgb, var(--surface) 22%, transparent); }
+  .inv-track { fill: color-mix(in srgb, var(--surface) 14%, transparent); }
+  .inv-bar { fill: color-mix(in srgb, var(--surface) 70%, transparent); }
+  .box { fill: none; stroke: var(--ink); }
+  .tick { fill: none; stroke: var(--accent); stroke-width: 2; }
+  text { font-family: var(--display); fill: var(--ink); }
+  .t-h { font-size: 22px; font-weight: 700; }
+  .t-k { font-size: 16px; fill: var(--ink-2); }
+  .t-v { font-size: 16px; font-weight: 650; }
+  .t-s { font: italic 15px var(--text); fill: var(--ink-2); }
+  .t-big { font-size: 40px; font-weight: 780; font-stretch: 86%; }
+  .t-huge { font-size: 104px; font-weight: 780; font-stretch: 84%; fill: var(--accent); }
+  .t-mega { font-size: 92px; font-weight: 780; font-stretch: 82%; letter-spacing: -3px; }
+  .t-acc { font-size: 18px; font-weight: 700; fill: var(--accent); }
+  .t-inv { font-size: 22px; font-weight: 700; fill: var(--surface); }
+  .t-inv-s { font-size: 15px; fill: var(--surface); opacity: .72; }
+  .t-inv-big { font-size: 40px; font-weight: 780; fill: var(--surface); }
+  .t-inv-big2 { font-size: 52px; font-weight: 780; font-stretch: 84%; fill: var(--surface); letter-spacing: -1px; }
+  .t-mono { font: 15px ui-monospace, Consolas, monospace; fill: var(--surface); opacity: .85; }
+  .t-mono-acc { font: 700 15px ui-monospace, Consolas, monospace; fill: #e07a8d; }
+</style>

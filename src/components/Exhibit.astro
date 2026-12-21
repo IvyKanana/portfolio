@@ -1,0 +1,68 @@
+---
+/**
+ * Editorial project exhibition: large alternating compositions.
+ * Uses a real screenshot from src/assets/work/<slug>.(png|jpg|webp) when one
+ * exists; otherwise the drawn composition from ProjectArt.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import ProjectArt from './ProjectArt.astro';
+
+interface Props { projects: CollectionEntry<'projects'>[]; headingLevel?: 'h2' | 'h3' }
+const { projects, headingLevel = 'h3' } = Astro.props;
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/work/*.{png,jpg,jpeg,webp}', { eager: true });
+const shotFor = (id: string) => Object.entries(shots).find(([p]) => p.includes(`/work/${id}.`))?.[1].default;
+const H = headingLevel;
+---
+<ol class="exhibit" role="list">
+  {projects.map((p, i) => {
+    const shot = shotFor(p.id);
+    return (
+      <li class:list={['item', i % 2 ? 'flip' : '']}>
+        <a class="media" href={`/work/${p.id}`} tabindex="-1" aria-hidden="true" data-reveal>
+          {shot ? (
+            <Picture src={shot} alt="" widths={[640, 1000, 1400]} sizes="(max-width: 860px) 100vw, 62vw" formats={['avif', 'webp']} fallbackFormat="jpg" class="shot" />
+          ) : (
+            <ProjectArt art={p.data.art} title={p.data.title} />
+          )}
+        </a>
+        {!shot && <p class="note" aria-hidden="true">Illustration · example figures</p>}
+        <div class="text">
+          <p class="meta" data-reveal><span>{p.data.category}</span><span class="status">{p.data.status}</span></p>
+          <H class="title"><a href={`/work/${p.id}`}><span class="mask-line"><span>{p.data.title}</span></span></a></H>
+          <p class="sum" data-reveal data-delay="120">{p.data.summary}</p>
+          <p class="role small muted" data-reveal data-delay="180"><span class="sans">Role</span> · {p.data.role}</p>
+          <a class="link" href={`/work/${p.id}`} data-reveal data-delay="220">Read the case study<span class="sr-only">: {p.data.title}</span> <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+    );
+  })}
+</ol>
+
+<style>
+  .exhibit { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(80px, 11vw, 176px); }
+  .item { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 2vw, 32px); align-items: end; }
+  .media { grid-column: 1 / span 8; display: block; overflow: hidden; position: relative; }
+  .media::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease-out); }
+  .media :global(.art), .media :global(img) { transition: transform 1.1s var(--ease-out); }
+  .media :global(img) { width: 100%; height: auto; aspect-ratio: 800 / 560; object-fit: cover; object-position: top; }
+  .text { grid-column: 9 / -1; padding-bottom: 4px; }
+  .note { grid-column: 1 / span 8; grid-row: 2; margin: 10px 0 0; font: 500 13px var(--display); color: var(--ink-2); }
+  .flip .note { grid-column: 5 / -1; }
+  .flip .media { grid-column: 5 / -1; grid-row: 1; }
+  .flip .text { grid-column: 1 / span 4; grid-row: 1; }
+  .item:hover .media::after, .item:focus-within .media::after { transform: scaleX(1); }
+  .item:hover .media :global(.art), .item:hover .media :global(img) { transform: scale(1.025); }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 500 14px var(--display); color: var(--ink-2); padding-bottom: 12px; border-bottom: 1px solid var(--ink); margin-bottom: 18px; }
+  .status { color: var(--accent); font-weight: 600; }
+  .title { font-size: clamp(34px, 4.2vw, 64px); font-weight: 760; font-stretch: 86%; letter-spacing: -.03em; line-height: .98; margin-bottom: 20px; }
+  .title a { text-decoration: none; }
+  .title a:hover { color: var(--accent); }
+  .sum { font-size: 19px; line-height: 1.5; }
+  .role { margin-bottom: 22px; }
+  @media (max-width: 860px) {
+    .media, .text, .note, .flip .media, .flip .text, .flip .note { grid-column: 1 / -1; grid-row: auto; }
+    .text { margin-top: 24px; }
+  }
+</style>

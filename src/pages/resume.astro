@@ -1,0 +1,156 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/profile';
+import { credentials } from '../data/credentials';
+import { disciplines } from '../data/expertise';
+
+const projects = (await getCollection('projects')).filter((p) => p.data.tier === 'featured').sort((a, b) => a.data.order - b.data.order);
+const DEV = import.meta.env.DEV;
+const skillLine = (id: string) => disciplines.find((d) => d.id === id)!.skills.filter((s) => s.level).map((s) => s.name).join(' · ');
+---
+<Base title="Resume" description="Resume of Ivy Kanana, Cybersecurity Analyst, Software Developer and Digital Creator in Nanyuki, Kenya.">
+  <div class="wrap page">
+    <div class="tools no-print">
+      <p class="label">Resume</p>
+      <div class="acts">
+        <a class="btn" href="/cv/ivy-kanana-resume.pdf" download>Download PDF <span class="arr" aria-hidden="true">↓</span></a>
+        <button class="btn btn-ghost" type="button" data-print>Print</button>
+      </div>
+    </div>
+
+    <article class="cv">
+      <header class="cv-head">
+        <h1 class="h1">{profile.name}</h1>
+        <p class="role">{profile.titles.join(' | ')}</p>
+        <ul class="contact" role="list">
+          <li>{profile.location}</li>
+          {profile.email ? <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li> : DEV && <li><span class="ph">Email</span></li>}
+          {profile.linkedin ? <li><a href={profile.linkedin}>LinkedIn</a></li> : DEV && <li><span class="ph">LinkedIn</span></li>}
+          <li><a href={profile.github}>github.com/IvyKanana</a></li>
+        </ul>
+      </header>
+
+      <section class="blk">
+        <h2>Profile</h2>
+        <div class="body">
+        <p>Cybersecurity Analyst with software development and digital practice skills. Works across static malware analysis, security research and secure product design, and builds and delivers web and mobile tools for real business operations. Explains technical risk clearly to non-technical decision-makers.</p>
+        </div>
+      </section>
+
+      <section class="blk">
+        <h2>Experience</h2>
+        <div class="body">
+        {profile.experience.length > 0 ? (
+          profile.experience.map((e) => (
+            <div class="entry"><div class="eh"><h3>{e.role}, {e.org}</h3><span>{e.dates}</span></div><p>{e.summary}</p></div>
+          ))
+        ) : (
+          <>
+            <div class="entry">
+              <div class="eh"><h3>Client project: PolyPac Traders, Nanyuki</h3>{DEV && <span class="ph">Dates</span>}</div>
+              <p>Designed and built the company website and a field operations PWA that generates waste-collection receipts as PDFs and emails them to clients and the company. Iterated from a React and Express stack to an offline-capable client-side app.</p>
+            </div>
+            {DEV && <p><span class="ph">Further roles, freelance work and attachments to be supplied</span></p>}
+          </>
+        )}
+        </div>
+      </section>
+
+      <section class="blk">
+        <h2>Selected projects</h2>
+        <div class="body">
+        {projects.map((p) => (
+          <div class="entry">
+            <div class="eh"><h3><a href={`/work/${p.id}`}>{p.data.title}</a></h3><span>{p.data.status}</span></div>
+            <p>{p.data.summary}</p>
+          </div>
+        ))}
+        </div>
+      </section>
+
+      <section class="blk">
+        <h2>Capabilities</h2>
+        <div class="body">
+        <dl class="caps">
+          <dt>Cybersecurity</dt><dd>{skillLine('cybersecurity')}</dd>
+          <dt>Development</dt><dd>{skillLine('development')}</dd>
+          <dt>Digital practice</dt><dd>{skillLine('digital-practice')}</dd>
+        </dl>
+        </div>
+      </section>
+
+      {(profile.education || DEV) && <section class="blk">
+        <h2>Education</h2>
+        <div class="body">
+        {profile.education ? (
+          <div class="entry"><div class="eh"><h3>{profile.education.programme}, {profile.education.institution}</h3><span>{profile.education.years}</span></div><p>{profile.education.status}</p></div>
+        ) : DEV ? <p><span class="ph">Institution, programme, status and years to be supplied</span></p> : null}
+        </div>
+      </section>}
+
+      <section class="blk" id="training">
+        <h2>Training and certificates</h2>
+        <div class="body">
+        <p class="small muted note">Certificates of completion from training providers. None is a professional certification from a certifying body.</p>
+        <ol class="creds" role="list">
+          {credentials.map((c) => (
+            <li>
+              <div class="eh">
+                <h3>{c.title}</h3>
+                <span>{c.display}</span>
+              </div>
+              <p class="prov">{c.provider}{c.platform && ` · via ${c.platform}`} · {c.kind}</p>
+              <p>{c.note}</p>
+              {(c.credentialId || c.verifyUrl) && (
+                <p class="cid">
+                  {c.credentialId && <span>Credential ID {c.credentialId}</span>}
+                  {c.verifyUrl && <a class="ext" href={c.verifyUrl} target="_blank" rel="noopener">Verify</a>}
+                </p>
+              )}
+            </li>
+          ))}
+        </ol>
+        </div>
+      </section>
+    </article>
+  </div>
+</Base>
+
+<script>
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .page { padding-block: clamp(32px, 5vw, 72px) clamp(64px, 9vw, 140px); }
+  .tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: clamp(32px, 4vw, 56px); }
+  .acts { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cv { max-width: 920px; margin: 0 auto; background: color-mix(in srgb, #fff 55%, var(--surface)); border: 1px solid var(--rule); padding: clamp(24px, 5vw, 72px); }
+  .cv-head { border-bottom: 3px solid var(--ink); padding-bottom: 24px; margin-bottom: 8px; }
+  .role { font: 600 clamp(17px, 1.6vw, 20px) var(--display); margin: 12px 0 14px; }
+  .contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; font: 500 15px var(--display); color: var(--ink-2); }
+  .blk { display: grid; grid-template-columns: 180px minmax(0, 1fr); column-gap: 32px; padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .blk > .body { grid-column: 2; display: grid; gap: 8px; align-content: start; }
+  .blk h2 { font: 650 14px/1.6 var(--display); letter-spacing: 0; color: var(--accent); }
+  .blk p { font-size: 17px; line-height: 1.55; }
+  .entry + .entry, .creds li + li { margin-top: 18px; }
+  .eh { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .eh h3 { font: 680 18px/1.3 var(--display); letter-spacing: -.01em; }
+  .eh h3 a { text-decoration: none; }
+  .eh span { font: 500 14px var(--display); color: var(--ink-2); white-space: nowrap; }
+  .entry p, .creds p { margin: 6px 0 0; }
+  .caps { margin: 0; display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px 20px; }
+  .caps dt { font: 650 15px var(--display); }
+  .caps dd { margin: 0; font-size: 16px; }
+  .creds { list-style: none; margin: 0; padding: 0; }
+  .prov { font: 500 14px var(--display); color: var(--ink-2); }
+  .cid { display: flex; gap: 16px; flex-wrap: wrap; font: 500 13px var(--display); color: var(--ink-2); }
+  .note { margin-bottom: 10px; }
+  @media (max-width: 700px) { .blk { grid-template-columns: minmax(0, 1fr); row-gap: 8px; } .blk > .body { grid-column: 1; } .caps { grid-template-columns: minmax(0, 1fr); } }
+  @media print {
+    .page { padding: 0; max-width: none; }
+    .cv { border: 0; padding: 0; background: #fff; max-width: none; }
+    .blk { break-inside: avoid; padding: 14px 0; }
+    .ph { display: none; }
+  }
+</style>

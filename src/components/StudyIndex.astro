@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { studies: CollectionEntry<'projects'>[] }
+const { studies } = Astro.props;
+---
+<ul class="studies" role="list">
+  {studies.map((s) => (
+    <li data-reveal>
+      <a href={`/work/${s.id}`}>
+        <span class="t">{s.data.title}</span>
+        <span class="c">{s.data.category}</span>
+        <span class="d">{s.data.summary}</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .studies { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  li { border-bottom: 1px solid var(--rule); }
+  a { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 5fr) 40px; gap: 8px 28px; align-items: baseline; padding: 26px 0; text-decoration: none; position: relative; transition: padding .4s var(--ease-out); }
+  a::before { content: ''; position: absolute; left: 0; top: -1px; height: 1px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease-out); }
+  a:hover { color: inherit; padding-left: 14px; }
+  a:hover::before, a:focus-visible::before { transform: scaleX(1); }
+  .t { font: 720 clamp(24px, 2.6vw, 36px)/1.05 var(--display); font-stretch: 88%; letter-spacing: -.02em; }
+  a:hover .t { color: var(--accent); }
+  .c { font: 500 14px var(--display); color: var(--ink-2); }
+  .d { font-size: 17px; color: var(--ink-2); }
+  .go { font: 400 24px var(--display); justify-self: end; transition: transform .35s var(--ease-out); }
+  a:hover .go { transform: translateX(6px); color: var(--accent); }
+  @media (max-width: 760px) { a { grid-template-columns: minmax(0, 1fr) 32px; } .c, .d { grid-column: 1; } .go { grid-row: 1; grid-column: 2; } }
+</style>

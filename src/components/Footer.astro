@@ -1,0 +1,39 @@
+---
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
+---
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="big">
+      <p class="label">Contact</p>
+      <a class="cta" href="/contact">Let's talk about<br />your systems <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="cols">
+      <ul>
+        <li><a href="/work">Work</a></li><li><a href="/about">About</a></li><li><a href="/expertise">Expertise</a></li>
+        <li><a href="/resume">Resume</a></li><li><a href="/contact">Contact</a></li>
+      </ul>
+      <ul>
+        <li><a class="ext" href={profile.github} target="_blank" rel="me noopener">GitHub</a></li>
+        {profile.linkedin && <li><a class="ext" href={profile.linkedin} target="_blank" rel="me noopener">LinkedIn</a></li>}
+        {profile.email && <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>}
+      </ul>
+      <p class="fine">© {year} {profile.name}<br />{profile.titles.join(' | ')}<br />{profile.location}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-foot { background: var(--ink); color: var(--surface); padding: clamp(64px, 9vw, 140px) 0 40px; }
+  .site-foot a { text-decoration: none; }
+  .site-foot a:hover { color: color-mix(in srgb, var(--accent) 45%, var(--surface)); }
+  .label { color: color-mix(in srgb, var(--surface) 65%, var(--ink)); margin-bottom: 18px; }
+  .cta { display: inline-block; font: 780 clamp(40px, 7vw, 112px)/.95 var(--display); font-stretch: 84%; letter-spacing: -.035em; }
+  .cta span { display: inline-block; transition: transform .4s var(--ease-out); }
+  .cta:hover span { transform: translateX(10px); }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: clamp(56px, 8vw, 120px); padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--surface) 25%, transparent); font: 500 16px/1.9 var(--display); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .fine { color: color-mix(in srgb, var(--surface) 65%, var(--ink)); font: 400 14px/1.7 var(--display); margin: 0; }
+  :focus-visible { outline-color: var(--surface); }
+  @media (max-width: 700px) { .cols { grid-template-columns: 1fr 1fr; } .fine { grid-column: 1 / -1; } }
+</style>

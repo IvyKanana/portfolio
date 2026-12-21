@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/profile';
+const DEV = import.meta.env.DEV;
+---
+<Base title="Contact" description="Contact Ivy Kanana about cybersecurity roles, software projects and digital work.">
+  <section class="section">
+    <div class="wrap grid">
+      <p class="label crumb">Contact</p>
+      <h1 class="display ttl"><span class="mask-line"><span>Have a role,</span></span><span class="mask-line"><span>a project or a system</span></span><span class="mask-line"><span><em>worth a closer look?</em></span></span></h1>
+
+      <div class="direct" data-reveal>
+        <p class="lede">Tell me what you're working on. I'm open to cybersecurity roles, internships and graduate programmes, remote work, and software or digital projects where my skills fit.</p>
+        <ul role="list" class="links">
+          {profile.email && <li><span class="k">Email</span><a href={`mailto:${profile.email}`}>{profile.email}</a></li>}
+          {profile.linkedin && <li><span class="k">LinkedIn</span><a class="ext" href={profile.linkedin} target="_blank" rel="me noopener">Profile</a></li>}
+          <li><span class="k">GitHub</span><a class="ext" href={profile.github} target="_blank" rel="me noopener">IvyKanana</a></li>
+          <li><span class="k">Based in</span><span>{profile.location} · East Africa Time (UTC+3)</span></li>
+        </ul>
+        {DEV && !profile.email && <p><span class="ph">Email and LinkedIn appear here once supplied</span></p>}
+      </div>
+
+      <form class="form" name="contact" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="company" data-reveal data-delay="100">
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+        </div>
+        <div class="field">
+          <label for="f-topic">About</label>
+          <select id="f-topic" name="topic">
+            <option>A role or internship</option>
+            <option>A security question</option>
+            <option>A software or website project</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" rows="6" required maxlength="5000"></textarea>
+        </div>
+        <button class="btn" type="submit">Send message <span class="arr" aria-hidden="true">→</span></button>
+        <p class="small muted fine">Your message goes straight to my inbox. It isn't added to any mailing list.</p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .crumb { grid-column: 1 / span 3; padding-top: .8em; }
+  .ttl { grid-column: 4 / -1; margin-bottom: clamp(48px, 6vw, 96px); }
+  .ttl em { font-family: var(--text); font-style: italic; font-weight: 400; font-stretch: 100%; letter-spacing: -.02em; }
+  .direct { grid-column: 1 / span 5; }
+  .direct .lede { margin-bottom: 32px; }
+  .links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .links li { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); font: 500 16px var(--display); }
+  .links .k { color: var(--ink-2); }
+  .form { grid-column: 7 / -1; border-top: 3px solid var(--ink); padding-top: 24px; }
+  .field { margin-bottom: 22px; }
+  label { display: block; font: 600 14px var(--display); margin-bottom: 8px; }
+  input, select, textarea {
+    width: 100%; font: 400 17px/1.4 var(--text); color: var(--ink); background: transparent;
+    border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; padding: 10px 0; min-height: 44px;
+  }
+  textarea { resize: vertical; border: 1px solid var(--rule); border-bottom-color: var(--ink); padding: 12px; }
+  select { appearance: none; background: linear-gradient(45deg, transparent 50%, var(--ink) 50%) right 6px center / 7px 7px no-repeat, linear-gradient(-45deg, transparent 50%, var(--ink) 50%) right 0 center / 7px 7px no-repeat; padding-right: 24px; }
+  input:focus, select:focus, textarea:focus { outline: none; border-bottom: 2px solid var(--accent); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hp { position: absolute; left: -9999px; }
+  .fine { margin-top: 14px; }
+  @media (max-width: 860px) { .crumb, .ttl, .direct, .form { grid-column: 1 / -1; } .form { margin-top: 48px; } }
+</style>

@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Evidence from '../components/Evidence.astro';
+import { disciplines, levelInfo, type Level } from '../data/expertise';
+const levels = Object.keys(levelInfo) as Level[];
+---
+<Base title="Expertise" description="Ivy Kanana's capabilities across cybersecurity, software development and digital practice, each linked to the work or training that evidences it.">
+  <section class="section head">
+    <div class="wrap grid">
+      <p class="label crumb">Expertise</p>
+      <h1 class="display ttl"><span class="mask-line"><span>Security first.</span></span><span class="mask-line"><span>Every claim</span></span><span class="mask-line"><span>with evidence.</span></span></h1>
+      <div class="key" data-reveal>
+        <p class="small">Each capability is linked to the work or training behind it, and tagged with the strongest evidence available today. No percentages, no self-ratings.</p>
+        <ul role="list">
+          {levels.map((l) => <li><Evidence level={l} /><span>{levelInfo[l].meaning}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {disciplines.map((d, i) => (
+    <section class:list={['section', 'disc', i === 0 && 'first']} id={d.id} aria-labelledby={`${d.id}-h`}>
+      <div class="wrap grid">
+        <div class="side">
+          <h2 id={`${d.id}-h`} class="h1">{d.title}</h2>
+          <p class="lead">{d.lead}</p>
+        </div>
+        <ul class="skills" role="list">
+          {d.skills.map((s) => (
+            <li data-reveal>
+              <div class="row">
+                <h3 class="h3">{s.name}</h3>
+                <Evidence level={s.level} />
+              </div>
+              {s.note && <p class="note">{s.note}</p>}
+              {s.evidence.length > 0 && (
+                <p class="evd"><span>Evidence</span>{s.evidence.map((e) => e.href ? <a href={e.href}>{e.label}</a> : <span>{e.label}</span>)}</p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .head { padding-bottom: clamp(40px, 6vw, 96px); }
+  .crumb { grid-column: 1 / span 3; padding-top: .8em; }
+  .ttl { grid-column: 4 / -1; }
+  .key { grid-column: 7 / -1; margin-top: clamp(32px, 4vw, 56px); }
+  .key p { color: var(--ink-2); }
+  .key ul { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+  .key li { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); font: 500 15px var(--display); }
+  .disc { border-top: 1px solid var(--ink); }
+  .first { border-top-width: 3px; }
+  .side { grid-column: 1 / span 4; align-self: start; position: sticky; top: calc(var(--nav-h) + 24px); }
+  .side .lead { margin-top: 20px; color: var(--ink-2); max-width: 22em; }
+  .skills { grid-column: 6 / -1; list-style: none; margin: 0; padding: 0; }
+  .skills li { padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .skills li:first-child { padding-top: 0; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .note { margin: 8px 0 0; font-size: 16px; color: var(--ink-2); font-style: italic; }
+  .evd { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font: 500 14px var(--display); }
+  .evd > span:first-child { color: var(--ink-2); }
+  .evd a { color: var(--ink); }
+  .evd a:hover { color: var(--accent); }
+  @media (max-width: 860px) {
+    .crumb, .ttl, .key, .side, .skills { grid-column: 1 / -1; }
+    .side { position: static; margin-bottom: 36px; }
+  }
+</style>

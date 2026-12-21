@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Exhibit from '../../components/Exhibit.astro';
+import StudyIndex from '../../components/StudyIndex.astro';
+
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = all.filter((p) => p.data.tier === 'featured');
+const studies = all.filter((p) => p.data.tier === 'study');
+---
+<Base title="Work" description="Case studies from Ivy Kanana: client work, independent products and security research, plus front-end design studies.">
+  <section class="section page-head">
+    <div class="wrap grid">
+      <p class="label crumb">Work</p>
+      <h1 class="display ttl"><span class="mask-line"><span>Investigations,</span></span><span class="mask-line"><span>products and</span></span><span class="mask-line"><span>client work.</span></span></h1>
+      <p class="lede intro" data-reveal>Each case study covers the problem, the decisions, how it's built, its security considerations and what it does today. Work in development is labelled as such.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Case studies">
+    <Exhibit projects={featured} headingLevel="h2" />
+  </section>
+
+  <section id="studies" class="section" aria-labelledby="studies-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Design studies</p>
+        <h2 id="studies-h" class="h2">Concept builds for fictional businesses, made to test interface ideas.</h2>
+      </div>
+      <StudyIndex studies={studies} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-head { padding-bottom: clamp(56px, 8vw, 120px); }
+  .crumb { grid-column: 1 / span 3; padding-top: .8em; }
+  .ttl { grid-column: 4 / -1; }
+  .intro { grid-column: 7 / -1; margin-top: clamp(32px, 4vw, 56px); color: var(--ink-2); }
+  @media (max-width: 760px) { .crumb, .ttl, .intro { grid-column: 1 / -1; } }
+</style>

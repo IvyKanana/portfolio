@@ -1,0 +1,11 @@
+# Netlify deployment. Security headers (including a hash-based CSP) are
+# generated into dist/_headers by scripts/postbuild-csp.mjs at build time.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Netlify Forms handles the contact form (form name "contact").
+# Configure notification emails in: Site configuration → Forms → Notifications.
