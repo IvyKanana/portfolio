@@ -10,9 +10,8 @@ stack: [Python 3, pefile, yara-python, pytest, JSON]
 art: sfi
 links:
   live: null
-  repo: null
-confirm:
-  - Public GitHub repository URL once pushed
+  repo: https://github.com/IvyKanana/static-file-intelligence
+confirm: []
 ---
 
 ## The question it answers

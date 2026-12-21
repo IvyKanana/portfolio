@@ -18,8 +18,8 @@ Most values live in **`src/data/profile.ts`**. Project facts live in **`src/cont
 | 10 | Cybersecurity lab evidence | `src/data/expertise.ts` (add evidence links, raise levels) | Needed. TryHackMe or Hack The Box profiles, lab write-ups, CTFs. Threat investigation, ethical hacking and network security are tagged *Studying* until evidence exists. |
 | 11 | Social media management samples | `src/data/expertise.ts` → Digital Practice | Needed. Social media management, content creation and branding show **no** evidence tag until samples are supplied. |
 | 12 | Domain and hosting | Netlify → `SITE_URL` environment variable | **Live** at https://ivykanana.netlify.app (Netlify project `ivykanana`). A custom domain is optional. If you add one, set `SITE_URL` and redeploy. |
-| 13 | Static File Intelligence repository URL | `static-file-intelligence.md` → `links.repo` | Ready to publish from `F:\ivys files\Projects\static-file-intelligence` once you approve the push. |
-| 14 | Waste-app repositories | See `private/privacy-remediation-report.md` (not published) | Clean-up commits prepared locally. Making both repos private, and the history rewrite, need your GitHub sign-in and approval. |
+| 13 | Static File Intelligence repository URL | `static-file-intelligence.md` → `links.repo` | **Done.** https://github.com/IvyKanana/static-file-intelligence |
+| 14 | Waste-app repositories | See `private/privacy-remediation-report.md` (not published) | **Both made private on 21 Dec 2026.** Clean-up branches pushed (not merged). The history rewrite needs your approval. |
 | 15 | Contact form email notifications | Netlify → Project configuration → Notifications → Emails and webhooks → Form submission notifications | Needed. The form works and submissions are stored in Netlify (one test submission from launch QA is there). Add your email so messages reach your inbox. |
 
 ## Claims deliberately *not* made
