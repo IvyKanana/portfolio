@@ -34,7 +34,7 @@ The field tool went through two versions.
 
 **Version 2** removed the server altogether. I rebuilt the tool as a lighter, installable progressive web app in plain JavaScript:
 
-- **Trips first.** Staff enter the number of trips and the quantity is calculated as trips × 2,500 kg and locked, so the receipt can't carry a hand-typed total that doesn't match.
+- **Trips first.** Staff enter the number of trips and the quantity is calculated from a fixed load per trip and locked, so the receipt can't carry a hand-typed total that doesn't match.
 - **Letterhead PDF.** The receipt is generated in the browser on the company letterhead and downloaded immediately.
 - **Email delivery.** When configured, the PDF is sent to the client and to PolyPac through EmailJS. If email isn't available, the PDF still downloads and the user is told.
 - **Terms acceptance.** A required checkbox records that the client accepts the terms before a receipt is issued.
@@ -48,8 +48,8 @@ The users are drivers and site staff, not office workers. That shaped everything
 
 - **Version 1** kept its email credentials on the server, read from environment variables, never in the front end.
 - **Version 2** relies on EmailJS, where the public key is designed to be visible. The trade-off is that anyone with the key can send through the template, so the template should restrict recipients and EmailJS rate limits should stay on.
-- **A finding against my own work.** Reviewing my public repositories, I found that the code includes a real company email address, a staff member's name and a vehicle registration as defaults. None of these is a credential, but they are personal and operational details that don't belong in a public repository. I documented the issue and wrote a remediation plan for it.
-- **A dependency mismatch.** Version 1's server imports the SendGrid library while its package manifest lists Nodemailer, so a clean install would fail at start-up. I have recorded it for the fix.
+- **A finding against my own work.** Reviewing my public repositories, I found that the code carried a real company email address, a staff member's name, a vehicle registration and a client site address as default values, and that an old commit contained a phone number. None of these is a credential, but they are personal and operational details that don't belong in a public repository. I documented the exposure, prepared a clean-up that moves every one of those values out of the code into configuration with placeholders, and planned a history rewrite to remove them from every earlier commit.
+- **A dependency mismatch.** Version 1's server imports the SendGrid library while its package manifest lists Nodemailer, so a clean install would fail at start-up. The fix is part of the same clean-up.
 
 ## What I'd change next
 

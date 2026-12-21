@@ -45,13 +45,53 @@ const DEV = import.meta.env.DEV;
           <textarea id="f-msg" name="message" rows="6" required maxlength="5000"></textarea>
         </div>
         <button class="btn" type="submit">Send message <span class="arr" aria-hidden="true">→</span></button>
-        <p class="small muted fine">Your message goes straight to my inbox. It isn't added to any mailing list.</p>
+        <p class="status" role="status" aria-live="polite" data-status></p>
+        <p class="small muted fine">Messages come to me privately. Your details aren't added to any mailing list or shared.</p>
       </form>
     </div>
   </section>
 </Base>
 
+<script>
+  // Progressive enhancement: without JavaScript the form posts normally to /thanks.
+  const form = document.querySelector<HTMLFormElement>('form[name="contact"]');
+  const status = form?.querySelector<HTMLElement>('[data-status]');
+  if (form) form.noValidate = true;
+  const say = (msg: string, kind: 'ok' | 'err' | '' = '') => {
+    if (!status) return;
+    status.textContent = msg;
+    status.dataset.kind = kind;
+  };
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const bad = [...form.elements].find((el) => el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement ? !el.checkValidity() : false) as HTMLInputElement | undefined;
+    if (bad) {
+      const label = form.querySelector(`label[for="${bad.id}"]`)?.textContent ?? 'This field';
+      say(bad.validity.typeMismatch ? 'Please enter a valid email address.' : `${label} is required.`, 'err');
+      bad.focus();
+      return;
+    }
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    say('Sending…');
+    try {
+      const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      say('Thank you. Your message has been sent, and I’ll reply as soon as I can.', 'ok');
+    } catch {
+      say('Your message couldn’t be sent just now. Please try again in a moment, or reach me through GitHub.', 'err');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
+</script>
+
 <style>
+  .status { min-height: 1.5em; margin: 14px 0 0; font: 500 15px/1.5 var(--display); }
+  .status[data-kind="ok"] { color: var(--ink); }
+  .status[data-kind="err"] { color: var(--accent); }
   .crumb { grid-column: 1 / span 3; padding-top: .8em; }
   .ttl { grid-column: 4 / -1; margin-bottom: clamp(48px, 6vw, 96px); }
   .ttl em { font-family: var(--text); font-style: italic; font-weight: 400; font-stretch: 100%; letter-spacing: -.02em; }

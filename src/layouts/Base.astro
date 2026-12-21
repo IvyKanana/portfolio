@@ -42,6 +42,7 @@ const person = {
   <link rel="sitemap" href="/sitemap-index.xml" />
   <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/newsreader-italic-var.woff2" as="font" type="font/woff2" crossorigin />
 
   <meta property="og:type" content={type} />
   <meta property="og:title" content={fullTitle} />
@@ -55,7 +56,7 @@ const person = {
 
   <script type="application/ld+json" set:html={JSON.stringify(person)} />
   <!-- Mark JS as available before first paint so reveal styles never flash. -->
-  <script is:inline>document.documentElement.classList.add('js');</script>
+  <script is:inline>document.documentElement.classList.add('js');var d=document.documentElement,f=document.fonts;f&&f.load?Promise.all([f.load('700 1em Archivo'),f.load('italic 400 1em Newsreader')]).then(function(){d.classList.add('fonts')},function(){d.classList.add('fonts')}):d.classList.add('fonts');</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>

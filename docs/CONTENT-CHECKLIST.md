@@ -8,7 +8,7 @@ Most values live in **`src/data/profile.ts`**. Project facts live in **`src/cont
 |---|---|---|---|
 | 1 | Professional email | `profile.email` | Needed |
 | 2 | LinkedIn URL | `profile.linkedin` | Needed. The LinkedIn CTA, nav link and footer link appear automatically once set. |
-| 3 | Final portrait | Save as `src/assets/portrait.jpg` (portrait orientation, at least 1200 px tall, plain background) | Needed. A drawn placeholder shows until then. |
+| 3 | Final portrait | Save as `src/assets/portrait.jpg` | Needed. An *IK* monogram panel shows until then. See **Portrait specification** below. |
 | 4 | Education | `profile.education` (institution, programme, status, years) | Needed |
 | 5 | Employment and freelance history | `profile.experience` | Needed. The resume shows only the PolyPac client project until then. |
 | 6 | PolyPac website URL and confirmation | `polypac-traders.md` → `links.live`, and check the "problem" section matches the business | Needed. Also confirm permission to name PolyPac and whether the field tool is in daily use. |
@@ -17,9 +17,10 @@ Most values live in **`src/data/profile.ts`**. Project facts live in **`src/cont
 | 9 | Certificate verification | `src/data/credentials.ts` | **Done.** All 8 verified against the files in `F:\ivys files\Certifcates` on 21 Dec 2026: titles, providers and dates. The two Saylor certificates link to public verification pages. |
 | 10 | Cybersecurity lab evidence | `src/data/expertise.ts` (add evidence links, raise levels) | Needed. TryHackMe or Hack The Box profiles, lab write-ups, CTFs. Threat investigation, ethical hacking and network security are tagged *Studying* until evidence exists. |
 | 11 | Social media management samples | `src/data/expertise.ts` → Digital Practice | Needed. Social media management, content creation and branding show **no** evidence tag until samples are supplied. |
-| 12 | Domain and hosting | Netlify → `SITE_URL` environment variable | Needed. The fallback is `https://ivykanana.netlify.app`. |
+| 12 | Domain and hosting | Netlify → `SITE_URL` environment variable | **Live** at https://ivykanana.netlify.app (Netlify project `ivykanana`). A custom domain is optional. If you add one, set `SITE_URL` and redeploy. |
 | 13 | Static File Intelligence repository URL | `static-file-intelligence.md` → `links.repo` | Ready to publish from `F:\ivys files\Projects\static-file-intelligence` once you approve the push. |
-| 14 | Waste-app repository clean-up decision | See `private/repo-privacy-audit.md` (not published) | Awaiting your decision: make private, or clean and rewrite history |
+| 14 | Waste-app repositories | See `private/privacy-remediation-report.md` (not published) | Clean-up commits prepared locally. Making both repos private, and the history rewrite, need your GitHub sign-in and approval. |
+| 15 | Contact form email notifications | Netlify → Project configuration → Notifications → Emails and webhooks → Form submission notifications | Needed. The form works and submissions are stored in Netlify (one test submission from launch QA is there). Add your email so messages reach your inbox. |
 
 ## Claims deliberately *not* made
 
@@ -28,3 +29,14 @@ Most values live in **`src/data/profile.ts`**. Project facts live in **`src/cont
 - No "certified" wording: every training record is labelled a certificate of completion or continuing education, and the Cybrary course states that it is not the CompTIA CASP+ certification.
 - Tafuta Nyumba's payments, USSD, verification and scam engine are described as **designed, not yet built**.
 - Design studies are labelled as fictional businesses.
+
+## Portrait specification
+
+The homepage portrait sits inside the peeled-paper mask, so the photo is cropped to an irregular shape about 300 × 380 (portrait 4:5).
+
+- **File:** `src/assets/portrait.jpg` (JPG, PNG or WebP). Build and redeploy, and it replaces the monogram automatically.
+- **Size:** at least 1200 × 1500 px, sRGB, under 8 MB. The build makes AVIF, WebP and JPG versions.
+- **Crop:** head and shoulders, eyes about 30% from the top, face centred or slightly left. Leave space around the head: the top-right corner is folded away by the peel.
+- **Style:** monochrome, clean light-grey or white studio background, soft directional light, black clothing, natural proportions, no heavy retouching or filters.
+- **Alt text:** "Portrait of Ivy Kanana" is set in `profile.portraitAlt`. Adjust if you like.
+- Use a photograph of yourself. The reference image you shared shows the style only, and is not used anywhere on the site.

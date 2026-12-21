@@ -17,6 +17,10 @@ await cp(SRC, OUT, { recursive: true });
 await rm(join(OUT, '_headers'), { force: true });
 // Hosts that reserve names starting with "_" won't accept /_astro, so serve bundles from /assets.
 await rename(join(OUT, '_astro'), join(OUT, 'assets'));
+// The artifact host can't review AVIF or PDF files, and a version containing one
+// won't open for viewers outside the owner's organisation. Ship WebP/JPEG only.
+await rm(join(OUT, 'cv'), { recursive: true, force: true });
+for (const f of await readdir(join(OUT, 'assets'))) if (f.endsWith('.avif')) await rm(join(OUT, 'assets', f));
 
 async function* files(dir) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
@@ -51,6 +55,9 @@ for (const f of all) {
   const abs = join(OUT, f);
   if (f.endsWith('.html')) {
     let html = await readFile(abs, 'utf8');
+    html = html.replace(/<source[^>]*type="image\/avif"[^>]*>/g, '');
+    if (f === 'index.html') html = html.replace('</title>', '</title><meta name="claude:search" content="A personal portfolio website for a cybersecurity analyst and software developer in Kenya. Visitors browse case studies, a resume, expertise and contact details. Editorial Swiss-style layout in light grey, near-black and oxblood.">');
+    html = html.replace(/<a[^>]*href="\/cv\/[^"]*"[^>]*>[\s\S]*?<\/a>/g, '');
     html = html.replace(/(\s(?:href|src|action|content)=")(\/[^"]*)"/g, (m, a, u) => {
       if (a.includes('content') && !u.startsWith('/_astro') && !u.startsWith('/og')) return m;
       return `${a}${rel(f, u)}"`;

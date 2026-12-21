@@ -61,13 +61,30 @@ private/              internal working documents (git-ignored, never deployed)
 
 ## Deploying to Netlify
 
-1. Push this branch to GitHub and open a pull request into `main`.
-2. In Netlify: **Add new site → Import an existing project → GitHub → IvyKanana/portfolio**. The settings come from `netlify.toml` (build `npm run build`, publish `dist`).
-3. **Site configuration → Environment variables:** set `SITE_URL` to the final address (for example `https://ivykanana.com`). It's used for canonical URLs, the sitemap and Open Graph images.
-4. **Forms → Notifications:** add an email notification for the `contact` form, so messages arrive in your inbox. Netlify detects the form automatically at deploy. Spam is filtered by a honeypot field.
-5. Optional: add the custom domain under **Domain management**, then confirm HTTPS is active.
+**Live:** https://ivykanana.netlify.app (Netlify project `ivykanana`).
 
-After the first deploy, check the headers at <https://securityheaders.com> and the page at <https://pagespeed.web.dev>.
+The site is currently deployed from this folder with the Netlify CLI:
+
+```bash
+npm run build                                   # astro build + CSP headers in dist/_headers
+npx netlify-cli deploy --prod --dir dist --no-build
+```
+
+To deploy automatically on every push instead, link the repository in Netlify: **Project configuration → Build & deploy → Link repository → GitHub → IvyKanana/portfolio**. The settings come from `netlify.toml` (build `npm run build`, publish `dist`, Node 22).
+
+- **`SITE_URL`** (environment variable): set it if you add a custom domain. It's used for canonical URLs, the sitemap and Open Graph tags. The fallback is `https://ivykanana.netlify.app`.
+- **Forms:** form detection is enabled. Add an email under **Notifications → Form submission notifications** so messages reach your inbox. Spam is filtered by a honeypot field, and Netlify's own spam filter.
+- The "Built with Netlify" badge is turned off. It conflicted with the site's strict Content Security Policy.
+
+### Quality checks
+
+```bash
+npm run qa        # production build + internal link checker
+```
+
+`astro check` (type checking) is **not** part of `qa`. With Astro 5.18.2, `@astrojs/check` 0.9.12 crashes inside its language server ("convertToTsx is not a function") before checking anything. Pinning older language-server versions didn't help. It's a tooling incompatibility, not a type error in this project, and it should be retried after the next Astro upgrade.
+
+`npm audit` reports advisories in build-time dependencies (astro, sharp, zod, esbuild, svgo). None affect the deployed static files: the site doesn't use `define:vars` or server islands, and sharp only processes images in this repository. The fix is an upgrade to Astro 7, a major version, which should be done as its own change.
 
 ### Security headers
 

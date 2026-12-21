@@ -2,7 +2,7 @@
 /**
  * Portrait inside an asymmetric peeled-paper mask.
  * Drop a photo at src/assets/portrait.jpg (or .png/.webp) and it is used
- * automatically, optimised to AVIF/WebP. The image is cropped by the mask,
+ * automatically, optimised to AVIF/WebP. Until then a monogram panel is shown. The image is cropped by the mask,
  * never stretched (object-fit: cover).
  */
 import { Picture } from 'astro:assets';
@@ -32,18 +32,10 @@ const photo = Object.values(found)[0]?.default;
           class="img"
         />
       ) : (
-        <div class="placeholder" role="img" aria-label="Portrait to be added">
-          <svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs>
-              <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-                <line x1="0" y1="0" x2="0" y2="7" stroke="currentColor" stroke-width=".6" opacity=".18" />
-              </pattern>
-            </defs>
-            <rect width="300" height="380" fill="url(#hatch)" />
-            <ellipse cx="152" cy="158" rx="54" ry="66" fill="none" stroke="currentColor" stroke-opacity=".32" />
-            <path d="M48 380 C54 290 98 248 152 248 S246 290 252 380" fill="none" stroke="currentColor" stroke-opacity=".32" />
-          </svg>
-          <span>Portrait</span>
+        <div class="mono" role="img" aria-label="Ivy Kanana monogram">
+          <span class="ini" aria-hidden="true">IK</span>
+          <span class="rule-acc" aria-hidden="true"></span>
+          <span class="lab" aria-hidden="true">Cybersecurity Analyst</span>
         </div>
       )}
       <div class="sheet" aria-hidden="true"></div>
@@ -63,9 +55,11 @@ const photo = Object.values(found)[0]?.default;
   .frame { position: relative; aspect-ratio: 300 / 380; }
   .clip { position: absolute; inset: 0; clip-path: url(#peel-mask); background: color-mix(in srgb, var(--ink) 9%, var(--surface)); overflow: hidden; }
   .clip :global(.img), .clip :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
-  .placeholder { position: absolute; inset: 0; color: var(--ink); display: grid; place-items: end center; }
-  .placeholder svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .placeholder span { position: relative; font: 500 13px var(--display); color: var(--ink-2); padding-bottom: 14%; }
+  /* Shown until a photograph is added at src/assets/portrait.jpg. */
+  .mono { position: absolute; inset: 0; background: var(--ink); color: var(--surface); display: grid; align-content: end; padding: 0 14% 20% 14%; }
+  .ini { font: 800 clamp(96px, 13vw, 200px)/.8 var(--display); font-stretch: 112%; letter-spacing: -.04em; }
+  .rule-acc { display: block; width: 34%; height: 3px; background: var(--accent); margin: 26px 0 16px; }
+  .lab { font: 500 13px/1.45 var(--display); color: color-mix(in srgb, var(--surface) 70%, transparent); }
   .flap { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
   .flap-paper { fill: var(--surface); stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-width: .25; vector-effect: non-scaling-stroke; }
   .flap-shadow { fill: var(--ink); opacity: .12; transform: translate(-1.2px, 1.6px); }

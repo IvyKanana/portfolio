@@ -28,7 +28,7 @@
 
 @font-face { font-family: 'Archivo'; src: url('/fonts/archivo-var.woff2') format('woff2-variations'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 @font-face { font-family: 'Newsreader'; src: url('/fonts/newsreader-var.woff2') format('woff2-variations'); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: 'Newsreader'; src: url('/fonts/newsreader-italic-var.woff2') format('woff2-variations'); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Newsreader'; src: url('/fonts/newsreader-italic-var.woff2') format('woff2-variations'); font-weight: 200 800; font-style: italic; font-display: optional; }
 
 *, *::before, *::after { box-sizing: border-box; }
 * { min-width: 0; }
