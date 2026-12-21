@@ -150,7 +150,12 @@ const skillLine = (id: string) => disciplines.find((d) => d.id === id)!.skills.f
   @media print {
     .page { padding: 0; max-width: none; }
     .cv { border: 0; padding: 0; background: #fff; max-width: none; }
-    .blk { break-inside: avoid; padding: 14px 0; }
+    .blk { display: block; position: relative; padding: 14px 0 14px 212px; }
+    .blk > h2 { position: absolute; left: 0; top: 14px; width: 180px; }
+    .blk > .body { display: block; }
+    .blk > .body > * + * { margin-top: 8px; }
+    .entry, .creds li { break-inside: avoid; }
+    .entry + .entry, .creds li + li { margin-top: 14px; }
     .ph { display: none; }
   }
 </style>
